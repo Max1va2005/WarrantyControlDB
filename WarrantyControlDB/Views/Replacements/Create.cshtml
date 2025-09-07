@@ -1,0 +1,19 @@
+﻿@model WarrantyControlDB.Models.Replacement
+
+@{
+    Layout = "_Layout";
+}
+
+<h2>Create Replacement</h2>
+
+<form asp-action="Create" method="post">
+    <table class="minimal-table">
+        <tr><th>Replacement Date</th><td>@Html.EditorFor(m => m.ReplacementDate)</td></tr>
+        <tr><th>Reason</th><td>@Html.EditorFor(m => m.Reason)</td></tr>
+        <tr><th>New Component</th><td>@Html.DropDownListFor(m => m.NewComponentId, (SelectList)ViewData["Components"], "Select Component")</td></tr>
+        <tr><th>Old Component</th><td>@Html.DropDownListFor(m => m.OldComponentId, (SelectList)ViewData["Components"], "Select Component")</td></tr>
+    </table>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

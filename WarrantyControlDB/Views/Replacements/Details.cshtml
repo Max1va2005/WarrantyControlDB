@@ -1,0 +1,17 @@
+﻿@model WarrantyControlDB.Models.Replacement
+
+@{
+    Layout = "_Layout";
+}
+
+<h2>Replacement Details</h2>
+
+<table class="minimal-table">
+    <tr><th>ID</th><td>@Html.DisplayFor(m => m.ReplacementId)</td></tr>
+    <tr><th>Replacement Date</th><td>@Html.DisplayFor(m => m.ReplacementDate)</td></tr>
+    <tr><th>Reason</th><td>@Html.DisplayFor(m => m.Reason)</td></tr>
+    <tr><th>New Component</th><td>@Html.DisplayFor(m => m.NewComponent.Name)</td></tr>
+    <tr><th>Old Component</th><td>@Html.DisplayFor(m => m.OldComponent.Name)</td></tr>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

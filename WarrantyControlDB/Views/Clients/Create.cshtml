@@ -1,0 +1,17 @@
+﻿@model WarrantyControlDB.Models.Client
+
+@{
+    Layout = "_Layout";
+}
+
+<h2>Create Client</h2>
+
+<form asp-action="Create" method="post">
+    <table class="minimal-table">
+        <tr><th>Name</th><td>@Html.EditorFor(m => m.Name)</td></tr>
+        <tr><th>Contact Info</th><td>@Html.EditorFor(m => m.ContactInfo)</td></tr>
+    </table>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

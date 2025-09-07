@@ -1,0 +1,89 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Home";
+}
+
+<div class="home-container">
+    <h1>Welcome to Warranty Control System</h1>
+    <p>Manage clients, components, repairs, and replacements easily.</p>
+
+    <div class="cards-container">
+        <div class="card">
+            <h2>Clients</h2>
+            <p>View and manage all clients.</p>
+            <a asp-controller="Clients" asp-action="Index" class="btn btn-primary">Go to Clients</a>
+        </div>
+
+        <div class="card">
+            <h2>Components</h2>
+            <p>Track all components and installations.</p>
+            <a asp-controller="Components" asp-action="Index" class="btn btn-primary">Go to Components</a>
+        </div>
+
+        <div class="card">
+            <h2>Repairs</h2>
+            <p>Manage repair history and details.</p>
+            <a asp-controller="Repairs" asp-action="Index" class="btn btn-primary">Go to Repairs</a>
+        </div>
+
+        <div class="card">
+            <h2>Replacements</h2>
+            <p>Monitor replacements and old/new components.</p>
+            <a asp-controller="Replacements" asp-action="Index" class="btn btn-primary">Go to Replacements</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .home-container {
+        text-align: center;
+        padding: 40px;
+        font-family: 'Poppins', sans-serif;
+        color: #333;
+    }
+
+    .cards-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 40px;
+    }
+
+    .card {
+        background-color: #fff;
+        border-radius: 12px;
+        padding: 25px 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        width: 250px;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .card h2 {
+            margin-bottom: 10px;
+            color: #007bff;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .card .btn-primary {
+            background-color: #007bff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #fff;
+        }
+
+            .card .btn-primary:hover {
+                background-color: #0056b3;
+            }
+</style>

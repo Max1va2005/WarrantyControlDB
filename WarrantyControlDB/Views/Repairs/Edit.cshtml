@@ -1,0 +1,50 @@
+﻿@model WarrantyControlDB.Models.Repair
+
+@{
+    Layout = "_Layout";
+}
+
+<h2>Edit Repair</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="RepairId" />
+
+    <table class="minimal-table">
+        <tr>
+            <th>Repair Date</th>
+            <td>@Html.EditorFor(m => m.RepairDate, new { htmlAttributes = new { @class = "form-control", type="date" } })</td>
+        </tr>
+        <tr>
+            <th>Problem Description</th>
+            <td>@Html.EditorFor(m => m.ProblemDescription, new { htmlAttributes = new { @class = "form-control" } })</td>
+        </tr>
+        <tr>
+            <th>Repair Details</th>
+            <td>@Html.EditorFor(m => m.RepairDetails, new { htmlAttributes = new { @class = "form-control" } })</td>
+        </tr>
+        <tr>
+            <th>Repaired By</th>
+            <td>@Html.EditorFor(m => m.RepairedBy, new { htmlAttributes = new { @class = "form-control" } })</td>
+        </tr>
+        <tr>
+            <th>Under Warranty</th>
+            <td>
+                <div class="form-check">
+                    @Html.CheckBoxFor(m => m.IsUnderWarranty, new { @class = "form-check-input" })
+                    @Html.LabelFor(m => m.IsUnderWarranty, "", new { @class = "form-check-label" })
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <th>Component</th>
+            <td>
+                @Html.DropDownListFor(m => m.ComponentId, (SelectList)ViewData["Components"], "Select Component", new { @class = "form-select" })
+            </td>
+        </tr>
+    </table>
+
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>

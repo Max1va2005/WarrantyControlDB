@@ -1,0 +1,17 @@
+﻿@model WarrantyControlDB.Models.Client
+
+@{
+    Layout = "_Layout";
+}
+
+<h2>Delete Client</h2>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="ClientId" />
+    <table class="minimal-table">
+        <tr><th>Name</th><td>@Html.DisplayFor(m => m.Name)</td></tr>
+        <tr><th>Contact Info</th><td>@Html.DisplayFor(m => m.ContactInfo)</td></tr>
+    </table>
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

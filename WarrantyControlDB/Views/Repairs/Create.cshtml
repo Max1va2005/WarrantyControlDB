@@ -1,0 +1,21 @@
+﻿@model WarrantyControlDB.Models.Repair
+
+@{
+    Layout = "_Layout";
+}
+
+<h2>Create Repair</h2>
+
+<form asp-action="Create" method="post">
+    <table class="minimal-table">
+        <tr><th>Repair Date</th><td>@Html.EditorFor(m => m.RepairDate)</td></tr>
+        <tr><th>Problem Description</th><td>@Html.EditorFor(m => m.ProblemDescription)</td></tr>
+        <tr><th>Repair Details</th><td>@Html.EditorFor(m => m.RepairDetails)</td></tr>
+        <tr><th>Repaired By</th><td>@Html.EditorFor(m => m.RepairedBy)</td></tr>
+        <tr><th>Under Warranty</th><td>@Html.CheckBoxFor(m => m.IsUnderWarranty)</td></tr>
+        <tr><th>Component</th><td>@Html.DropDownListFor(m => m.ComponentId, (SelectList)ViewData["Components"], "Select Component")</td></tr>
+    </table>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

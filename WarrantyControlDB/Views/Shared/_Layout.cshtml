@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WarrantyControlDB</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Custom CSS -->
+    <style>
+        /* Загальні стилі для тіла та шрифту */
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .navbar-brand {
+            font-weight: 600;
+            font-size: 1.4rem;
+        }
+
+        /* Контейнер */
+        .container {
+            margin-top: 20px;
+        }
+
+        /* Заголовки таблиць */
+        h2 {
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        /* Стиль таблиць */
+        .minimal-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+            .minimal-table th,
+            .minimal-table td {
+                padding: 12px 15px;
+                text-align: left;
+            }
+
+            .minimal-table th {
+                background-color: #f0f0f0;
+                font-weight: 600;
+            }
+
+            .minimal-table tr:nth-child(even) {
+                background-color: #fafafa;
+            }
+
+            .minimal-table tr:hover {
+                background-color: #f1f1f1;
+            }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 40px;
+            background-color: #fff;
+            border-top: 1px solid #ddd;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+            a:hover {
+                text-decoration: underline;
+            }
+    </style>
+
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">WarrantyControlDB</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-expanded="false">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav me-auto mb-2 mb-sm-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Clients" asp-action="Index">Clients</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Components" asp-action="Index">Components</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Repairs" asp-action="Index">Repairs</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Replacements" asp-action="Index">Replacements</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer>
+        &copy; 2025 WarrantyControlDB
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

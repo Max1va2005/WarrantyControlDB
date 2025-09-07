@@ -1,0 +1,19 @@
+﻿@model WarrantyControlDB.Models.Replacement
+
+@{
+    Layout = "_Layout";
+}
+
+<h2>Delete Replacement</h2>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="ReplacementId" />
+    <table class="minimal-table">
+        <tr><th>Replacement Date</th><td>@Html.DisplayFor(m => m.ReplacementDate)</td></tr>
+        <tr><th>Reason</th><td>@Html.DisplayFor(m => m.Reason)</td></tr>
+        <tr><th>New Component</th><td>@Html.DisplayFor(m => m.NewComponent.Name)</td></tr>
+        <tr><th>Old Component</th><td>@Html.DisplayFor(m => m.OldComponent.Name)</td></tr>
+    </table>
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
